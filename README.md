@@ -15,7 +15,7 @@
 1. 管理画面の「エレメント」→「プラグイン」で新しいプラグインを作り、名前を `seo301redirect` にします
 2. `seo301redirect.plugin.php` の中身をすべて貼り付けます（先頭の `<?php` も含めてかまいません）
 3. 「システムイベント」は **OnPageNotFound だけ** にチェックを入れます
-4. 「プロパティ」タブで転送表を書き、保存します
+4. 「設定」タブの `redirects` に転送表を書き、保存します
 
 ## 設定（プロパティ）
 | 名前 | 内容 | 既定値 |
@@ -34,6 +34,7 @@ https://old.example.com/sog-en.html  440
 /campaign.html  https://example.com/
 ```
 
+- `;` を含む URL は書けません（プロパティの区切りに使われるため、そこで値が切れます）。`&` と `=` は書けます
 - 古い URL は、サイトの URL からのパス（`/old/about.html`）でも、ドメインから書いた URL でも書けます。比べるのはパスとクエリ文字列だけで、ドメインは見ません（古いドメインの URL も、パスが同じなら合います）
 - サイトをサブフォルダー（`/sub/`）に置いているときは、`/old/about.html` でも `/sub/old/about.html` でも合います
 - 日本語の URL は、そのまま書いても `%E6%97%A7` の形で書いてもかまいません
@@ -48,7 +49,7 @@ https://old.example.com/sog-en.html  440
 
 1. 今のプラグインのコードの `$pages['古い URL'] = ID;` の行を控えます
 2. プラグインのコードを、`seo301redirect.plugin.php` の中身にすべて置き換えます
-3. 「プロパティ」タブの `redirects` に、控えた行を `古い URL ID` の形で書き写します（例: `$pages['/shop/shop.html'] = 205;` → `/shop/shop.html 205`）
+3. 「設定」タブの `redirects` に、控えた行を `古い URL ID` の形で書き写します（例: `$pages['/shop/shop.html'] = 205;` → `/shop/shop.html 205`）
 4. 「システムイベント」が OnPageNotFound だけになっているかを確かめて、保存します
 
 ## 変更履歴
