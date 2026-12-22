@@ -30,8 +30,7 @@ if (!function_exists('seo301redirect_key')) {
 }
 
 if (!function_exists('seo301redirect_go')) {
-	function seo301redirect_go($docid, $status) {
-		global $modx;
+	function seo301redirect_go($modx, $docid, $status) {
 		$url = $modx->makeUrl($docid, '', '', 'full');
 		// 転送先が今の URL と同じなら転送しない (同じ URL への転送を繰り返すのを防ぐ)
 		// index.php?id=5 のような URL もあるので、クエリ文字列も含めて比べる
@@ -48,7 +47,7 @@ foreach( $pages as $k => $v )
 	$k = '/' . ltrim($k, '/');
 	if($_SERVER['REQUEST_URI'] == $k)
 	{
-		seo301redirect_go($v, 'HTTP/1.1 301 Moved Permanently');
+		seo301redirect_go($modx, $v, 'HTTP/1.1 301 Moved Permanently');
 		return;
 	}
 }
@@ -58,5 +57,5 @@ if($guess_id && preg_match('@.+/[^/0-9]*([1-9][0-9]*)[^/]*$@', $_SERVER['REQUEST
 {
 	$v = intval($matches[1]);
 	if(!$modx->getDocument($v)) return;
-	seo301redirect_go($v, 'HTTP/1.1 302 Found');
+	seo301redirect_go($modx, $v, 'HTTP/1.1 302 Found');
 }
